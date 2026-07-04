@@ -1,0 +1,198 @@
+/* Universal Restaurant - Shared Styles (1:1 Effect Image Match) */
+
+:root {
+  --color-bg: #0d0a08;
+  --color-card: rgba(60, 15, 15, 0.92);
+  --color-card-border: rgba(212, 175, 110, 0.4);
+  --color-gold: #d4af6e;
+  --color-gold-light: #f0d89a;
+  --color-red: #8b1a1a;
+  --color-red-dark: #5c0f0f;
+  --color-text: #f5e6c8;
+  --color-text-muted: #bfa980;
+  --color-green: #1b4d3e;
+  --color-green-light: #2a7a62;
+  --font-heading: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* Utility */
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.gold-text {
+  color: var(--color-gold);
+}
+
+.gold-border {
+  border: 1px solid var(--color-card-border);
+}
+
+/* Card style */
+.ur-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+/* Buttons */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-gold-light);
+  background: var(--color-red);
+  border: 1px solid var(--color-card-border);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  background: var(--color-red-dark);
+}
+
+.btn-green {
+  background: var(--color-green);
+  border: 1px solid var(--color-green-light);
+}
+
+.btn-green:active {
+  background: #143d32;
+}
+
+.btn-navigate {
+  justify-content: space-between;
+  text-align: left;
+}
+
+.btn-navigate-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-navigate-sub {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  text-transform: none;
+  font-weight: 400;
+  text-align: right;
+  line-height: 1.2;
+}
+
+/* Icon buttons */
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 110, 0.12);
+  border: 1px solid var(--color-card-border);
+  color: var(--color-gold);
+  transition: background 0.2s ease;
+}
+
+.icon-btn:active {
+  background: rgba(212, 175, 110, 0.25);
+}
+
+/* Social icons */
+.social-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-card-border);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.social-icon:active {
+  transform: scale(0.95);
+  background: rgba(212, 175, 110, 0.18);
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: var(--color-gold);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-card-border), transparent);
+}
+
+/* Desktop responsive */
+@media (min-width: 769px) {
+  .container {
+    max-width: 520px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 600px;
+  }
+}
