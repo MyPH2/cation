@@ -317,8 +317,9 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       color: #f0d89a;
-      border: 1px solid rgba(212, 175, 110, 0.35);
-      transition: transform 0.15s ease, background 0.2s ease;
+      border: 2px solid #c9a55a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-cta:active {
@@ -327,21 +328,32 @@
 
     .btn-whatsapp {
       background: #1b4d3e;
-      border-color: rgba(42, 122, 98, 0.5);
+      border-color: #4a9e7d;
+    }
+
+    .btn-whatsapp:hover {
+      border-color: #5db894;
     }
 
     .btn-whatsapp:active {
       background: #143d32;
+      border-color: #3d8066;
     }
 
     .btn-navigate {
-      background: #8b1a1a;
+      background: #6b1212;
       justify-content: space-between;
       text-align: left;
+      border-color: #b88a4a;
+    }
+
+    .btn-navigate:hover {
+      border-color: #d4a35a;
     }
 
     .btn-navigate:active {
-      background: #5c0f0f;
+      background: #4c0d0d;
+      border-color: #99703a;
     }
 
     .btn-navigate-main {
