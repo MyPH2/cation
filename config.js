@@ -30,8 +30,10 @@ const RESTAURANT_CONFIG = {
   heroBackground: "images/hero-bg.jpg",
   dineInCardImage: "images/dinein-card.jpg",
   takeOutCardImage: "images/takeout-card.jpg",
-  takeoutMenuImage: "images/takeout-menu.jpg",
-  takeoutPreview: "images/takeout-preview.jpg",
+
+  // Takeout Settings
+  takeoutMinOrder: 25.00,
+  takeoutPickupTime: "15-25 min",
 
   // Service charge notice
   serviceCharge: "All prices are in Florin. A 15% service charge will be added to your bill."

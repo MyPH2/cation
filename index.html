@@ -448,7 +448,7 @@
           </a>
 
           <!-- Take Out Card -->
-          <a id="takeout-link" href="images/takeout-menu.jpg" download="Universal-Restaurant-Takeout-Menu.jpg" class="action-card">
+          <a id="takeout-link" href="takeout.html" class="action-card">
             <img class="action-card-img" src="images/takeout-card.jpg" alt="Take Out" loading="eager">
             <div class="action-card-body">
               <h2 class="action-card-title">Take Out</h2>
@@ -564,9 +564,6 @@
       }
       if (cfg.takeOutCardImage) {
         document.querySelector('#takeout-link .action-card-img').src = cfg.takeOutCardImage;
-      }
-      if (cfg.takeoutMenuImage) {
-        document.getElementById('takeout-link').href = cfg.takeoutMenuImage;
       }
 
       if (cfg.serviceCharge) {
