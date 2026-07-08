@@ -91,7 +91,7 @@
       display: flex;
       max-width: 800px;
       margin: 0 auto;
-      min-height: calc(100vh - 130px);
+      height: calc(100vh - 130px);
     }
 
     /* Sidebar */
@@ -678,8 +678,9 @@
               </div>
             </div>
           `;
-          list.appendChild(el);
+          section.appendChild(el);
         });
+        list.appendChild(section);
       });
 
       attachMenuEvents();
@@ -771,9 +772,10 @@
     }
 
     function scrollToCategory(index) {
-      const section = document.querySelector(`.category-section[data-index="${index}"]`);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const section = document.querySelector('.category-section[data-index="' + index + '"]');
+      const list = document.getElementById('menu-list');
+      if (section && list) {
+        list.scrollTop = section.offsetTop - 10;
       }
       document.querySelectorAll('.category-item').forEach((el, i) => {
         el.classList.toggle('active', i === index);
