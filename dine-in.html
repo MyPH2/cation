@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
+  <script src="menu-data.js"></script>
   <style>
     .menu-page {
       min-height: 100vh;
@@ -871,17 +872,25 @@
         document.getElementById('notice-text').textContent = cfg.serviceCharge + ' Tap items to add to your order.';
       }
 
-      fetch('menu-data.json')
-        .then(res => res.json())
-        .then(data => {
-          menuData = data;
-          renderCategories();
-          renderMenu();
-        })
-        .catch(err => {
-          console.error('Failed to load menu:', err);
-          document.getElementById('menu-list').innerHTML = '<p style="padding:20px;text-align:center;color:#7d6f55">Menu unavailable. Please refresh.</p>';
-        });
+      // Load menu data from global variable (works under file:// as well as Cloudflare)
+      if (window.MENU_DATA && window.MENU_DATA.length > 0) {
+        menuData = window.MENU_DATA;
+        renderCategories();
+        renderMenu();
+      } else {
+        // Fallback: try fetch for cases where menu-data.js is unavailable
+        fetch('menu-data.json')
+          .then(res => res.json())
+          .then(data => {
+            menuData = data;
+            renderCategories();
+            renderMenu();
+          })
+          .catch(err => {
+            console.error('Failed to load menu:', err);
+            document.getElementById('menu-list').innerHTML = '<p style="padding:20px;text-align:center;color:#7d6f55">Menu unavailable. Please refresh.</p>';
+          });
+      }
 
       window.addEventListener('scroll', updateActiveCategory, { passive: true });
 
