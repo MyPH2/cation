@@ -1,8 +1,8 @@
-# Wrangler configuration for Cloudflare Pages
-# This file tells Cloudflare that deploying under the name "cation" is intentional,
-# resolving the "Worker named 'cation' already exists" error.
+# Wrangler configuration for Cloudflare Pages static site deployment
 name = "cation"
 compatibility_date = "2025-07-08"
 
-# This is a static site deployed via Cloudflare Pages (not a Worker)
-# Wrangler uses this config only for project identification during deployment
+# This is a static site — no Worker entry-point needed.
+# Deploy the entire project directory as static assets.
+[assets]
+directory = "./"
