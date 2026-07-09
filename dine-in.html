@@ -783,18 +783,16 @@
     }
 
     function updateActiveCategory() {
-      const sections = document.querySelectorAll('.category-section');
+      const list = document.getElementById('menu-list');
+      const listTop = list ? list.getBoundingClientRect().top : 0;
       let active = 0;
-      sections.forEach((sec, idx) => {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= 150) {
-          active = idx;
-        }
+      document.querySelectorAll('.category-section').forEach((sec, idx) => {
+        if (sec.getBoundingClientRect().top <= listTop + 10) active = idx;
       });
       document.querySelectorAll('.category-item').forEach((el, i) => {
         el.classList.toggle('active', i === active);
       });
-      const activeItem = document.querySelector(`.category-item[data-index="${active}"]`);
+      const activeItem = document.querySelector('.category-item[data-index="' + active + '"]');
       if (activeItem) {
         activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -894,7 +892,7 @@
           });
       }
 
-      window.addEventListener('scroll', updateActiveCategory, { passive: true });
+      document.getElementById('menu-list').addEventListener('scroll', updateActiveCategory, { passive: true });
 
       document.getElementById('checkout-btn').addEventListener('click', openModal);
       document.getElementById('modal-close').addEventListener('click', closeModal);
